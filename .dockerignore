@@ -16,3 +16,5 @@ test-results
 private-backups
 docs
 deploy
+wordpress-plugin
+dist-plugin

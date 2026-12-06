@@ -2521,3 +2521,8 @@ hr {
   margin: 0 0 12px;
   font-size: 14px;
 }
+
+/* Ugrađeno u drugi sajt (WordPress): bez dvostrukog skrola i suvišnog razmaka */
+html.embedded body {
+  min-height: 0;
+}

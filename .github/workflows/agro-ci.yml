@@ -27,3 +27,16 @@ jobs:
       - run: npm audit --omit=dev --audit-level=high
       - run: npm run build
       - run: npm test
+      - name: WordPress plugin (PHP provere i ZIP)
+        if: matrix.node == '24'
+        run: |
+          php -v
+          npm run test:wp-plugin
+          npm run build:wp-plugin
+      - name: Sačuvaj ZIP plugina
+        if: matrix.node == '24'
+        uses: actions/upload-artifact@v4
+        with:
+          name: agro-portal-wordpress-plugin
+          path: dist-plugin/*.zip
+          if-no-files-found: error

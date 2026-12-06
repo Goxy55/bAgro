@@ -51,5 +51,15 @@ export const auth = betterAuth({
   advanced: {
     ipAddress: { ipAddressHeaders: ["x-agro-client-ip"] },
     useSecureCookies: baseURL.startsWith("https://"),
+    // Ugradnja u sajt na drugom domenu: kolačić mora biti dostupan u iframe-u.
+    ...(runtime.embedCrossSite
+      ? {
+          defaultCookieAttributes: {
+            sameSite: "none" as const,
+            secure: true,
+            partitioned: true,
+          },
+        }
+      : {}),
   },
 });
