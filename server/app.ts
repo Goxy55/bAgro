@@ -24,6 +24,7 @@ import {
 import { exportReport } from "./exports.js";
 import { publicStips, adminStips } from "./stips/routes.js";
 import { runtime } from "./runtime.js";
+import { securityHeaders } from "./security-headers.js";
 import { classifyError } from "./errors.js";
 import { rateLimit } from "./rate-limit.js";
 import { members, account } from "./access.js";
@@ -42,23 +43,16 @@ import { validateProductionPeriod } from "./production-period.js";
 export const app = express();
 app.disable("x-powered-by");
 app.set("trust proxy", runtime.trustProxyHops);
+const baseHeaders = securityHeaders({
+  production: process.env.NODE_ENV === "production",
+  httpsBase: runtime.baseURL.startsWith("https://"),
+  embedOrigins: runtime.embedOrigins,
+});
 app.use((req, res, next) => {
-  res.setHeader("X-Content-Type-Options", "nosniff");
-  res.setHeader("X-Frame-Options", "DENY");
-  res.setHeader("Referrer-Policy", "same-origin");
+  for (const [name, value] of Object.entries(baseHeaders))
+    res.setHeader(name, value);
   // Heširani fajlovi iz /assets/ dobijaju dugo keširanje u index.ts; sve
   // ostalo (API, HTML) ostaje bez keša.
-  if (process.env.NODE_ENV === "production") {
-    if (runtime.baseURL.startsWith("https://"))
-      res.setHeader(
-        "Strict-Transport-Security",
-        "max-age=31536000; includeSubDomains",
-      );
-    res.setHeader(
-      "Content-Security-Policy",
-      "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
-    );
-  }
   if (!req.path.startsWith("/assets/"))
     res.setHeader("Cache-Control", "no-store");
   const requestId = randomUUID();

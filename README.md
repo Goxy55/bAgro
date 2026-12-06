@@ -83,6 +83,10 @@ Za odvojeni PostgreSQL servis podesite `DATABASE_URL`, a za TLS `DATABASE_SSL=tr
 
 SQL migracije su u `migrations/`; `schema_migrations` prati izvršenje. Tabele obuhvataju autentikaciju, farme/članstva, izvorne sheetove, predloške i verzije, proizvodne periode, poslovne događaje, plaćanja, tri vrste evidencije zaliha, uparene prenose, potrošnju, kurseve, snapshot-e, statističke izvore/opažanja/revizije, kupce/ponude/zahteve i audit log. Privatne tabele imaju `farm_id`; složeni strani ključevi sprečavaju povezivanje tuđeg perioda/događaja. Autoritativna autorizacija je aplikaciona, ne PostgreSQL RLS; direktan pristup bazi poveravati samo operateru servera.
 
+### WordPress plugin
+
+Za sajtove na WordPress-u postoji plugin-poveziva (`wordpress-plugin/`): prikazuje portal na stranici (`[agro_portal]`), proverava vezu i dozvolu ugradnje. Aplikacija ostaje zaseban servis; razvija se u istom repozitorijumu, a ZIP plugina pravi `npm run build:wp-plugin` (i CI). [Postavljanje, kolačići i ograničenja](docs/WORDPRESS.md).
+
 ### Unos i praćenje proizvodnje
 
 Nova proizvodnja se unosi u tri koraka (vrsta, kultura, količina) uz odmah prikazan ukupan trošak i trošak do danas, a pregled proizvodnji prikazuje trošak po kartici i zbirno. Prodaja se unosi kao količina × cena po jedinici, a naplata (uključujući rokove i avans) vodi se po proizvodnji. [Postupak i način obračuna](docs/UNOS-PROIZVODNJE.md).

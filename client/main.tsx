@@ -38,6 +38,7 @@ import { MonthlyWip, CalendarPolicyEditor } from "./monthly-wip";
 import { MembersPanel, AccountPanel } from "./access";
 import { ImpactCard } from "./impact";
 import { CollectionsPanel } from "./collections";
+import { startEmbedBridge } from "./embed";
 import {
   NewProductionWizard,
   ProductionsPage,
@@ -4242,4 +4243,5 @@ function AdminMarket({ onDone }: Any) {
   );
 }
 
+startEmbedBridge();
 createRoot(document.getElementById("root")!).render(<App />);
